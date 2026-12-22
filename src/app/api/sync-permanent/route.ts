@@ -16,7 +16,7 @@ export const maxDuration = 300;
 // Vlastní běh pro stálé pozice — oddělený od sezónního syncu, aby se objem překladů
 // u řemesel nepral o čas se sezónními inzeráty a šel vypnout nezávisle.
 const FEED_BUDGET_MS = 180_000;
-const MAX_HOPS = 20;
+const MAX_HOPS = 6;
 // Po chybě (typicky výpadek NAV) stačí pár pokusů — dvacet jen zasype log prázdnými běhy
 const ERROR_MAX_HOPS = 3;
 const KIND = "permanent";

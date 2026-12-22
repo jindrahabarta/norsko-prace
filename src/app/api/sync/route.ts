@@ -13,9 +13,10 @@ export const maxDuration = 300; // Vercel max for hobby plan
 const FEED_BUDGET_MS = 180_000;
 // Hodnocení „Vybraných" jen pokud zbývá čas (není kritické, dožene se příště).
 const PREMIUM_BUDGET_MS = 240_000;
-// Cron běží jednou týdně; týden změn (~12 stránek feedu) se do jednoho běhu nevejde.
-// Nedokončený běh proto spustí navazující (od uloženého kurzoru), nejvýš tolikrát:
-const MAX_HOPS = 20;
+// Cron běží jednou za dva dny a přírůstek bývá 2–3 stránky feedu.
+// Nedokončený běh spustí navazující (od uloženého kurzoru), nejvýš tolikrát —
+// strop je pojistka proti smyčce, ne plánovaná délka běhu:
+const MAX_HOPS = 6;
 // Po chybě (typicky výpadek NAV) stačí pár pokusů — dvacet jen zasype log prázdnými běhy
 const ERROR_MAX_HOPS = 3;
 
