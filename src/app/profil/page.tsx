@@ -11,6 +11,9 @@ import { listDocuments } from "@/lib/documents";
 
 export const metadata = { title: "Můj profil" };
 
+/** Stavy, kdy předplatné existuje, ale platba vázne — nejde o „žádné předplatné". */
+const PAYMENT_ISSUE = ["past_due", "unpaid", "incomplete"];
+
 export default async function ProfilPage({ searchParams }: { searchParams: Promise<{ checkout?: string }> }) {
   const { checkout } = await searchParams;
   const supabase = await createClient();
@@ -92,6 +95,21 @@ export default async function ProfilPage({ searchParams }: { searchParams: Promi
                   </p>
                 )}
                 <ManageSubscriptionButton className="mt-3 rounded-full border border-[var(--color-primary)] px-4 py-2 text-xs font-bold text-[var(--color-primary)] hover:bg-[var(--color-primary-light)] transition" />
+              </div>
+            ) : PAYMENT_ISSUE.includes(ent.status ?? "") ? (
+              // Karta selhala. Přístup zůstává pozastavený — období není zaplacené —
+              // ale uživatel musí vidět proč, jinak si koupí druhé předplatné.
+              <div className="rounded-xl border border-[#C8102E]/30 bg-[#fde8ec]/50 px-4 py-4">
+                <p className="text-sm font-bold text-[#C8102E]">Platba neprošla</p>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--color-text)]">
+                  Poslední platbu za Premium se nepodařilo strhnout, proto je přístup pozastavený.
+                  Nejčastěji jde o vypršelou nebo zablokovanou kartu. Aktualizuj platební údaje a
+                  předplatné bude hned zase aktivní — nové zakládat nemusíš.
+                </p>
+                <ManageSubscriptionButton
+                  label="Aktualizovat platební kartu"
+                  className="mt-3 rounded-full bg-[var(--color-primary)] px-4 py-2 text-xs font-bold text-white hover:opacity-90 transition"
+                />
               </div>
             ) : (
               <div className="flex flex-col items-start gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-4 sm:flex-row sm:items-center sm:justify-between">

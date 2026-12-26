@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function ManageSubscriptionButton({ className = "" }: { className?: string }) {
+export function ManageSubscriptionButton({ className = "", label = "Spravovat předplatné" }: { className?: string; label?: string }) {
   const [loading, setLoading] = useState(false);
 
   async function go() {
@@ -24,7 +24,7 @@ export function ManageSubscriptionButton({ className = "" }: { className?: strin
 
   return (
     <button type="button" onClick={go} disabled={loading} className={`cursor-pointer disabled:opacity-60 ${className}`}>
-      {loading ? "Otevírám…" : "Spravovat předplatné"}
+      {loading ? "Otevírám…" : label}
     </button>
   );
 }
