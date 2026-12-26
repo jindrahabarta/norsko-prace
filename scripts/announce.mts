@@ -29,6 +29,36 @@ const SITE = "https://norsko-prace.cz";
 // Novou rozesílku přidej jako další položku a přepni ACTIVE níž.
 
 const ANNOUNCEMENTS = {
+  // Omluva za prosincový výpadek + sleva 50 % na první měsíc (kód OMLUVA50).
+  // Tón: přiznat chybu, neschovávat se za technikálie, slevu nabídnout bez nátlaku.
+  "omluva-vypadek": {
+    subject: "Omlouvám se — web byl dva týdny mimo provoz",
+    headline: "Tohle jsem nezvládl",
+    intro:
+      "Od 9. do 26. prosince byl Norsko-práce.cz nedostupný. Ne na chvíli, celé dva týdny. Nebyl to hacker ani nic dramatického — přerostl jsem tarif u poskytovatele serveru a ten projekt jednoduše vypnul. Měl jsem to hlídat a nehlídal. Mrzí mě to hlavně kvůli tomu, že leden je na sezónní nábor nejdůležitější měsíc v roce.",
+    items: [
+      {
+        title: "Už to běží a je to ošetřené",
+        text:
+          "Web jede na placeném tarifu, kde se tohle stát nemůže, a nabídky z norského úřadu práce se dotahují zpátky. Během pár dní bude seznam zase aktuální.",
+        href: `${SITE}/prace`,
+        hrefLabel: "Prohlédnout nabídky",
+      },
+      {
+        title: "Kód OMLUVA50 — první měsíc za polovic",
+        text:
+          "Jestli jsi Premium zvažoval, teď ho máš první měsíc za 74,50 Kč místo 149. Kód zadáš při platbě, platí do konce ledna a zrušit se dá kdykoli jedním klikem.",
+        href: `${SITE}/premium`,
+        hrefLabel: "Uplatnit kód",
+      },
+    ],
+    ctaLabel: "Zpátky na nabídky →",
+    ctaUrl: `${SITE}/prace`,
+    outro:
+      "Jestli ti ten výpadek něco zkomplikoval, napiš mi — stačí odpovědět na tento e-mail. Čtu každou zprávu.",
+    unsubscribeUrl: "{{{RESEND_UNSUBSCRIBE_URL}}}",
+  },
+
   "stale-pozice": {
     subject: "Novinka: stálé pozice v Norsku pro řemeslníky",
     headline: "Nově i práce na stálo",
@@ -127,7 +157,7 @@ const ANNOUNCEMENTS = {
 } satisfies Record<string, Announcement>;
 
 /** Která rozesílka se právě připravuje — náhled, test i koncept berou tuhle. */
-const ACTIVE: keyof typeof ANNOUNCEMENTS = "pribeh-dopis";
+const ACTIVE: keyof typeof ANNOUNCEMENTS = "omluva-vypadek";
 const ANNOUNCEMENT: Announcement = ANNOUNCEMENTS[ACTIVE];
 
 // ── Režimy ───────────────────────────────────────────────────────────────────

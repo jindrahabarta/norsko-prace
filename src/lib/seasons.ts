@@ -32,8 +32,9 @@ export const SEASONS: Season[] = [
     label: "Zimní sezóna",
     icon: "❄️",
     monthsLabel: "listopad – duben",
-    // Zimní nabídky vycházejí od konce srpna; v květnu až červenci už nemá co nabízet
-    offeredInMonths: [8, 9, 10, 11, 12, 1, 2, 3, 4],
+    // Nábor na zimu běží od konce srpna do listopadu. V prosinci už sezóna jede
+    // a nové nabídky nepřibývají — tehdy má smysl nabízet léto, ne zimu.
+    offeredInMonths: [8, 9, 10, 11],
     keywords: [
       "lyzar", "vlek", "sneh", "snez", "zimni*sezon", "vanoc", "alpin",
       "skisenter", "skianlegg", "skiheis", "skitrekk", "broyt", "vinterse",
@@ -45,9 +46,9 @@ export const SEASONS: Season[] = [
     label: "Letní sezóna",
     icon: "☀️",
     monthsLabel: "květen – září",
-    // Letní nábor běží od ledna (dohodnuto) do srpna; v září už sezóna dobíhá
-    // a nabízet ji nemá smysl — zbývalo by z ní pár dní.
-    offeredInMonths: [1, 2, 3, 4, 5, 6, 7, 8],
+    // Letní nábor se rozjíždí už v prosinci a běží do srpna; v září už sezóna
+    // dobíhá a nabízet ji nemá smysl — zbývalo by z ní pár dní.
+    offeredInMonths: [12, 1, 2, 3, 4, 5, 6, 7, 8],
     keywords: [
       "letni*sezon", "sommerse", "sommerjobb", "feriejobb", "bærplukk", "barplukk",
       "jordbær", "jordbar", "plukking", "sber*ovoce", "camping", "kemp", "turist",
